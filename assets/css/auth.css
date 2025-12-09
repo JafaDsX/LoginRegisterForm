@@ -119,3 +119,7 @@ input.form-control::placeholder{
     opacity: 1 !important;
     display: flex !important;
 }
+
+.send-btn{
+    background-color: rgb(5, 176, 5)!important;
+}

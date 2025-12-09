@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
     <link rel="stylesheet" href="./assets/css/auth.css">
     <title>ورود</title>
 </head>
@@ -14,14 +15,14 @@
         <div class="container">
             <div>
                 <h1>ورود</h1>
-                <form>
+                <form action="" data-csrf="LSJFDIODW">
                     <div class="form-group">
-                        <label for="exampleInputEmail1">نام کاربری</label>
-                        <input type="email" autofocus class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="نام کاربری خودرا وارد کنید">
+                        <label for="exampleInputEmail1">ایمیل</label>
+                        <input type="email" autofocus class="form-control" id="login-email" aria-describedby="emailHelp" placeholder="ایمیل خودرا وارد کنید">
                     </div>
                     <div class="form-group">
                         <label for="exampleInputPassword1">کلمه عبور</label>
-                        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="کلمه عبور خود را وارد کنید">
+                        <input type="password" class="form-control" id="login-password" placeholder="کلمه عبور خود را وارد کنید">
                         <p class="form-text text-danger msg ">کاربری با این نام پیدا نشد</p>
                     </div>
                     <div class="form-check">
@@ -43,7 +44,7 @@
         <div class="container">
             <div>
                 <h1>ثبت نام</h1>
-                <form>
+                <form action="" data-csrf="SDFKJW(*)">
                     <div class="form-group">
                         <label for="exampleInputEmail1">نام کاربری</label>
                         <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="نام کاربری خودرا وارد کنید">
@@ -57,10 +58,10 @@
                         <input type="password" class="form-control" id="exampleInputPassword1" placeholder="کلمه عبور خود را مجددا وارد کنید">
                         <p class="form-text text-danger msg ">کاربری با این نام پیدا نشد</p>
                     </div>
-                    <button type="submit" class="btn btn-primary">ورود</button>
+                    <button type="submit" class="btn btn-primary">ثبت نام</button>
                 </form>
                 <div class="other">
-                    <a href="#" id="login-link">ورود</a>
+                    <a id="login-link">ورود</a>
                 </div>
             </div>
         </div>
@@ -69,6 +70,7 @@
      <!-- scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
     <script src="./assets/js/auth.js"></script>
 
 </body>
