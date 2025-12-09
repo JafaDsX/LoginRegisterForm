@@ -16,52 +16,65 @@ j(document).ready(function(e){
     j('button[type="submit"]').click(function(e){
         e.preventDefault();
         
-        let email = j("#login-email").val()
-        let password = j("#login-password").val()
-        let csrf = j(".login form").data("csrf")
-
+        let form = j(".login form")
+        let form_data = form.serialize()
+        let action = 'do_login'
+        console.log("form data: ", form_data)
 
         j.ajax({
             url: 'login.php',
             type: "POST",
             dataType: 'json',
-            data: {
-                action: "userLogin",
-                email: email,
-                password: password,
-                csrf: csrf
-            },
+            data: form_data + " action: " + action,
+
             beforeSend: function(){
                 j('button[type="submit"]').text("در حال ارسال")
                 j('button[type="submit"]').addClass("send-btn")
             },
             error:function(error){
-                console.log("RAW response: ", error.responseText);
+                heading = "Error"
+                text_message = 'خطای ناشناخته'
+                icon = 'error'
+                console.log("RAW response: ", error);
+                j.toast({
+                    heading: heading,
+                    text: text_message,
+                    showHideTransition: 'slide',
+                    icon: icon,
+                    position:'top-right',
+                    })
             },
             success: function(success){
-                heading = "Success"
-                text_message = 'شما با موفقیت وارد شدید'
-                icon = 'success'
-                console.log("php success response: ", success)
+                console.log("php success response: ", success.status)
+                j.toast({
+                    text: success.message,
+                    showHideTransition: 'slide',
+                    icon: success.status.toLowerCase(),
+                    position:'top-right',
+                    hideAfter: 3000,
+                    beforeShow: function(){
+                    j('.jq-toast-wrap .jq-toast-single:last').css({
+                        'font-family': 'IRANSansX',
+                        'font-size': '14px',
+                        'text-align': "right",
+                        'line-height': '20px',
+                        'padding-right': '20px'
+                    });
+                     }
+                })
             },
             complete: function(){
                 j('button[type="submit"]').text("ارسال")
                 j('button[type="submit"]').removeClass("send-btn")
             }
+            
 
-        });
+        },
         
-        heading = "Success"
-        text_message = 'شما با موفقیت وارد شدید'
-        icon = 'success'
+    
+    );
+        
 
-        j.toast({
-            heading: heading,
-            text: text_message,
-            showHideTransition: 'slide',
-            icon: icon,
-            position:'top-right',
-            })
     })
 
     
